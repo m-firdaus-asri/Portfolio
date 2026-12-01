@@ -4,9 +4,9 @@ import { FaArrowRight, FaExternalLinkAlt, FaGithub, FaLinkedin } from 'react-ico
 import { HiMenuAlt3, HiOutlineX } from 'react-icons/hi';
 import Skills from './components/Skills';
 import './App.css';
-import aiScopingBoardScreenshot from './assets/projects/AIScopingBoardUI.jpeg';
 import imanGrowScreenshot from './assets/projects/ImanGrowUI.jpeg';
 import imanGrowLogo from './assets/projects/appicon.png';
+import aiScopingBoardScreenshot from './assets/projects/AI-Scoping-Board.png';
 
 const navigation = [
   { id: 'work', label: 'Work' },
@@ -21,12 +21,6 @@ const otherProjects = [
     description: 'A collaborative planning workspace for turning ideas into structured, actionable project scopes.',
     tech: ['React', 'Express', 'MySQL'],
     href: 'https://github.com/m-firdaus-asri/AI-Scoping-Board',
-    image: {
-      src: aiScopingBoardScreenshot,
-      alt: 'Scoping Board workspace with To do, In progress, and Done columns',
-      width: 1266,
-      height: 866,
-    },
   },
   {
     title: 'Bookstore System',
@@ -130,22 +124,10 @@ function App() {
               const linkProps = project.href ? { href: project.href, target: '_blank', rel: 'noreferrer' } : {};
               return (
                 <Card key={project.title} className="project-card" {...linkProps} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} transition={{ delay: index * 0.08 }}>
-                  {project.image && (
-                    <img
-                      className="project-card-image"
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      width={project.image.width}
-                      height={project.image.height}
-                      loading="lazy"
-                    />
-                  )}
-                  <div className="project-card-heading">
-                    <h3>{project.title}</h3>
-                    {project.href && <FaExternalLinkAlt className="project-arrow" aria-hidden="true" />}
-                  </div>
+                  <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                  {project.href && <FaExternalLinkAlt className="project-arrow" aria-hidden="true" />}
                 </Card>
               );
             })}
