@@ -10,15 +10,22 @@ import aiScopingBoardScreenshot from './assets/projects/AIScopingBoardUI.jpeg';
 
 const navigation = [
   { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
+  { id: 'about', label: 'Experience' },
   { id: 'stack', label: 'Skills' },
   { id: 'contact', label: 'Profiles' },
 ];
 
 const otherProjects = [
   {
+    title: 'Automotive Task Tracking & AI Fault Analysis',
+    category: 'Final-year project',
+    description: 'An assembly workflow app with VIN-linked task tracking, role-based validation, and productivity dashboards. A scikit-learn module identifies recurring assembly fault patterns from historical data.',
+    tech: ['Flutter', 'Node.js', 'PostgreSQL', 'scikit-learn'],
+    wide: true,
+  },
+  {
     title: 'AI Scoping Board',
-    description: 'A collaborative planning workspace for turning ideas into structured, actionable project scopes.',
+    description: 'A drag-and-drop Kanban board with AI-assisted subtask generation and a REST API for managing tasks and subtasks.',
     tech: ['React', 'Express', 'MySQL'],
     href: 'https://github.com/m-firdaus-asri/AI-Scoping-Board',
     image: {
@@ -30,8 +37,8 @@ const otherProjects = [
   },
   {
     title: 'Bookstore System',
-    description: 'A practical catalogue and inventory management experience built around clear, efficient workflows.',
-    tech: ['Laravel', 'PHP', 'Tailwind'],
+    description: 'A bookstore admin app for managing books, authors, and categories, with validated forms and a reporting dashboard.',
+    tech: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
     href: null,
   },
 ];
@@ -77,9 +84,9 @@ function App() {
         <section className="hero" id="top">
           <div className="hero-grid" aria-hidden="true" />
           <motion.div className="hero-copy" initial="hidden" animate="visible" transition={{ staggerChildren: 0.12 }}>
-            <motion.div className="eyebrow" variants={reveal}><span className="status-dot" />Full-stack developer · Malaysia</motion.div>
+            <motion.div className="eyebrow" variants={reveal}><span className="status-dot" aria-hidden="true" />Fresh graduate · Software Engineering</motion.div>
             <motion.h1 variants={reveal}>Muhammad <em>Firdaus.</em></motion.h1>
-            <motion.p className="hero-intro" variants={reveal}>My experience spans web and mobile development, from designing interfaces to working with application logic and databases.</motion.p>
+            <motion.p className="hero-intro" variants={reveal}>I’m a UNITEN graduate with internship experience in frontend development, design systems, and technical SEO at Experian. I’m seeking a full-time software engineering role.</motion.p>
             <motion.div className="hero-actions" variants={reveal}>
               <button className="button button-primary" type="button" onClick={() => scrollTo('work')}>View projects <FaArrowRight /></button>
               <a className="text-link" href="https://github.com/m-firdaus-asri" target="_blank" rel="noreferrer"><FaGithub /> View GitHub</a>
@@ -105,7 +112,7 @@ function App() {
         <section className="work-section section-wrap" id="work">
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.4 }} variants={reveal}>
             <h2>Selected work</h2>
-            <p>Web and mobile projects across habit tracking, collaborative planning, and inventory management.</p>
+            <p>Web and mobile projects covering automotive workflows, habit tracking, project planning, and inventory management.</p>
           </motion.div>
 
           <motion.article className="featured-project" id="imangrow" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: 0.65 }}>
@@ -129,7 +136,7 @@ function App() {
               const Card = project.href ? motion.a : motion.article;
               const linkProps = project.href ? { href: project.href, target: '_blank', rel: 'noreferrer' } : {};
               return (
-                <Card key={project.title} className="project-card" {...linkProps} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} transition={{ delay: index * 0.08 }}>
+                <Card key={project.title} className={project.wide ? 'project-card project-card-wide' : 'project-card'} {...linkProps} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} transition={{ delay: index * 0.08 }}>
                   {project.image && (
                     <img
                       className="project-card-image"
@@ -140,6 +147,7 @@ function App() {
                       loading="lazy"
                     />
                   )}
+                  {project.category && <span className="project-category">{project.category}</span>}
                   <div className="project-card-heading">
                     <h3>{project.title}</h3>
                     {project.href && <FaExternalLinkAlt className="project-arrow" aria-hidden="true" />}
@@ -152,15 +160,24 @@ function App() {
           </div>
         </section>
 
-        <section className="about-section" id="about">
+        <section className="about-section" id="about" aria-labelledby="experience-title">
           <div className="section-wrap about-layout">
             <motion.div className="about-title" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-              <h2>About me</h2>
+              <h2 id="experience-title">Experience &amp; education</h2>
             </motion.div>
             <motion.div className="about-copy" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-              <p className="about-lead">I enjoy figuring out how an app should work, from the screens people use to the data behind them.</p>
-              <p>For ImanGrow, I worked on both design and development. The app uses .NET MAUI and Firebase to help people track their worship habits over time.</p>
-              <p>I’m currently building on my experience with React and cross-platform app development.</p>
+              <article className="experience-entry">
+                <p className="experience-period">Jun 2026 – Sep 2026</p>
+                <h3>Software Engineer Intern</h3>
+                <p className="experience-organization">Experian Information Services</p>
+                <p>Built directory pages and made frontend and technical SEO improvements. Contributed to the Enterprise Design System component library and the Digital Onboarding Portal demo.</p>
+              </article>
+              <article className="experience-entry">
+                <p className="experience-period">Oct 2023 – Sep 2026</p>
+                <h3>Bachelor of Computer Science (Software Engineering)</h3>
+                <p className="experience-organization">Universiti Tenaga Nasional (UNITEN)</p>
+                <p>CGPA 3.94 / 4.00 · Dean’s List every semester</p>
+              </article>
             </motion.div>
           </div>
         </section>
