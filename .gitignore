@@ -1,0 +1,13 @@
+# Dependencies, build output, and local tooling
+/node_modules/
+/build/
+/coverage/
+/.vercel/
+/.openai/
+npm-debug.log*
+
+# Keep local environment files out of Git. These two contain only public CSP settings.
+/.env
+/.env.*
+!/.env.development
+!/.env.production

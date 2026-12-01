@@ -1,0 +1,8 @@
+# Upload the source and configuration needed for a production build.
+/*
+!/src/
+!/public/
+!/.env.production
+!/package.json
+!/package-lock.json
+!/vercel.json
